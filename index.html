@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official College TechFest website — discover events, view the schedule, and register.">
+  <title>College TechFest 2026</title>
+  <style>
+    :root {
+      --ink: #101a33;
+      --muted: #667085;
+      --navy: #111d3d;
+      --violet: #6c5ce7;
+      --violet-dark: #5541d8;
+      --yellow: #ffc857;
+      --mint: #b8f4d8;
+      --cream: #f8f7ff;
+      --line: #e7e8f2;
+      --white: #fff;
+      --shadow: 0 18px 50px rgba(17, 29, 61, .12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    img { max-width: 100%; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--violet-dark); font-size: .78rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    .section-heading { max-width: 650px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 8px 0 10px; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; letter-spacing: -.04em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    /* Navigation */
+    .nav-wrap { position: absolute; z-index: 20; top: 0; left: 0; width: 100%; }
+    .navbar { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 850; letter-spacing: -.02em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--yellow); color: var(--navy); font-size: 1.1rem; transform: rotate(-5deg); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: rgba(255,255,255,.78); font-size: .92rem; font-weight: 700; transition: .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-action { padding: 11px 18px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; }
+    .menu-button { display: none; border: 0; background: none; color: white; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: 690px; overflow: hidden; position: relative; color: var(--white); background: var(--navy); }
+    .hero::before { content: ""; position: absolute; width: 560px; height: 560px; right: -130px; top: -180px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; box-shadow: 0 0 0 80px rgba(255,255,255,.025), 0 0 0 160px rgba(255,255,255,.018); }
+    .hero-grid { min-height: 690px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 40px; padding-top: 70px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: rgba(255,255,255,.86); font-size: .82rem; }
+    .hero-badge span { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 5px rgba(255,200,87,.12); }
+    .hero h1 { max-width: 720px; margin: 24px 0 18px; font-size: clamp(3.6rem, 8vw, 6.7rem); line-height: .88; letter-spacing: -.075em; }
+    .hero h1 em { display: block; color: var(--yellow); font-style: normal; }
+    .hero-copy > p { max-width: 560px; margin: 22px 0 30px; color: rgba(255,255,255,.72); font-size: 1.08rem; }
+    .hero-actions { display: flex; align-items: center; gap: 14px; }
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 0; border-radius: 10px; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--yellow); color: var(--navy); box-shadow: 0 10px 24px rgba(255,200,87,.16); }
+    .btn-secondary { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.18); }
+
+    .hero-art { position: relative; min-height: 430px; }
+    .orbit { position: absolute; width: 390px; height: 390px; right: 10px; top: 50%; transform: translateY(-46%); border: 1px solid rgba(255,255,255,.11); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; }
+    .orbit::before { width: 70px; height: 70px; right: 18px; top: 50px; background: var(--yellow); }
+    .orbit::after { width: 18px; height: 18px; left: 24px; bottom: 55px; background: var(--mint); box-shadow: 0 0 0 9px rgba(184,244,216,.08); }
+    .poster { position: absolute; width: 300px; height: 350px; right: 48px; top: 50%; transform: translateY(-46%) rotate(4deg); overflow: hidden; border-radius: 140px 140px 24px 24px; background: linear-gradient(145deg, #7869ed, #aa9df8); box-shadow: 0 30px 70px rgba(0,0,0,.28); }
+    .poster-inner { position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.3); border-radius: 125px 125px 14px 14px; }
+    .poster-inner::before { content: "</>"; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); color: var(--white); font-size: 4.5rem; font-weight: 900; letter-spacing: -.12em; text-shadow: 10px 10px 0 rgba(17,29,61,.12); }
+    .poster-label { position: absolute; left: 24px; bottom: 24px; color: var(--white); font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
+
+    /* Info strip */
+    .info-strip { position: relative; z-index: 5; margin-top: -42px; }
+    .info-card { display: grid; grid-template-columns: repeat(3, 1fr); min-height: 84px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .info-item { display: flex; align-items: center; gap: 14px; padding: 18px 28px; border-right: 1px solid var(--line); }
+    .info-item:last-child { border-right: 0; }
+    .info-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 12px; background: var(--cream); color: var(--violet); }
+    .info-item small { display: block; color: var(--muted); }
+    .info-item strong { font-size: .95rem; }
+
+    /* Events */
+    .events { padding: 130px 0 100px; }
+    .events-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+    .filter { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--muted); font-weight: 750; cursor: pointer; }
+    .filter.active { border-color: var(--navy); background: var(--navy); color: white; }
+    .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .event-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: white; transition: transform .25s, box-shadow .25s; }
+    .event-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .event-card.hidden { display: none; }
+    .event-cover { height: 190px; position: relative; display: grid; place-items: center; background: var(--cream); }
+    .event-card:nth-child(2) .event-cover { background: #edf8f3; }
+    .event-card:nth-child(3) .event-cover { background: #fff5df; }
+    .event-card:nth-child(4) .event-cover { background: #edf1ff; }
+    .event-card:nth-child(5) .event-cover { background: #ffeef2; }
+    .event-card:nth-child(6) .event-cover { background: #eff5d9; }
+    .event-glyph { width: 100px; height: 100px; display: grid; place-items: center; border-radius: 28px; background: var(--violet); color: white; font-size: 2.2rem; transform: rotate(-4deg); box-shadow: 12px 12px 0 rgba(108,92,231,.12); }
+    .event-card:nth-child(2) .event-glyph { background: #229b72; }
+    .event-card:nth-child(3) .event-glyph { background: #ed9f32; }
+    .event-card:nth-child(4) .event-glyph { background: #4267cf; }
+    .event-card:nth-child(5) .event-glyph { background: #e45f79; }
+    .event-card:nth-child(6) .event-glyph { background: #7d9d38; }
+    .event-tag { position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); font-size: .72rem; font-weight: 800; }
+    .event-body { padding: 20px; }
+    .event-body h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .event-body p { min-height: 48px; margin: 0 0 16px; color: var(--muted); font-size: .88rem; }
+    .event-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .event-meta a { color: var(--violet-dark); font-weight: 850; }
+
+    /* Schedule */
+    .schedule { padding: 90px 0; background: var(--cream); }
+    .schedule-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 64px; align-items: start; }
+    .schedule-aside { position: sticky; top: 24px; }
+    .schedule-aside h2 { margin: 8px 0 12px; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -.04em; }
+    .schedule-aside p { color: var(--muted); }
+    .day-tabs { display: flex; gap: 8px; margin-top: 24px; }
+    .day-tab { padding: 10px 14px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--muted); font-weight: 800; cursor: pointer; }
+    .day-tab.active { background: var(--violet); border-color: var(--violet); color: white; }
+    .timeline { display: grid; gap: 12px; }
+    .timeline-row { display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center; }
+    .timeline-time { font-size: .82rem; color: var(--muted); font-weight: 800; }
+    .timeline-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .timeline-card strong { display: block; }
+    .timeline-card small { color: var(--muted); }
+    .timeline-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); }
+
+    /* CTA */
+    .cta-section { padding: 80px 0; }
+    .cta { min-height: 260px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 44px 52px; border-radius: 28px; background: var(--violet); color: white; position: relative; overflow: hidden; }
+    .cta::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; bottom: -130px; border: 38px solid rgba(255,255,255,.08); border-radius: 50%; }
+    .cta h2 { max-width: 580px; margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; }
+    .cta p { margin: 0; color: rgba(255,255,255,.72); }
+    .cta .btn { flex: 0 0 auto; position: relative; z-index: 2; }
+
+    footer { padding: 34px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    footer .brand { color: var(--ink); }
+    .footer-links { display: flex; gap: 20px; color: var(--muted); font-size: .86rem; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; position: fixed; inset: 0; z-index: 30; align-items: center; justify-content: center; flex-direction: column; background: rgba(17,29,61,.98); }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1.2rem; }
+      .menu-button { display: block; position: relative; z-index: 31; }
+      .hero-grid { grid-template-columns: 1fr; padding: 130px 0 100px; }
+      .hero h1 { max-width: 620px; }
+      .hero-art { display: none; }
+      .info-card { grid-template-columns: 1fr; }
+      .info-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .info-item:last-child { border-bottom: 0; }
+      .events-header { align-items: start; flex-direction: column; }
+      .event-grid { grid-template-columns: repeat(2, 1fr); }
+      .schedule-layout { grid-template-columns: 1fr; gap: 30px; }
+      .schedule-aside { position: static; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .navbar { height: 70px; }
+      .hero { min-height: 620px; }
+      .hero-grid { min-height: 620px; padding-top: 55px; }
+      .hero h1 { font-size: clamp(3.25rem, 18vw, 4.8rem); }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .info-strip { margin-top: 18px; }
+      .events { padding: 75px 0 70px; }
+      .event-grid { grid-template-columns: 1fr; }
+      .filter-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+      .filter { flex: 0 0 auto; }
+      .timeline-row { grid-template-columns: 68px 1fr; }
+      .timeline-card { align-items: flex-start; }
+      .cta { align-items: flex-start; flex-direction: column; padding: 36px 26px; }
+      .cta .btn { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="TechFest home">
+        <span class="brand-mark">✦</span>
+        <span>TECHFEST</span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-action" href="#events">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="hero-badge"><span></span> Registrations opening soon</div>
+          <h1>Build.<br><em>Break. Repeat.</em></h1>
+          <p>One stage for every idea. Join a celebration of technology, creativity, and collaboration at College TechFest 2026.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#events">Explore events <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#schedule">View schedule</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="poster">
+            <div class="poster-inner"></div>
+            <span class="poster-label">INNOVATE / CREATE / CONNECT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="info-strip">
+      <div class="container">
+        <div class="info-card">
+          <div class="info-item">
+            <div class="info-icon">◷</div>
+            <div><small>Fest dates</small><strong>Dates to be announced</strong></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">⌖</div>
+            <div><small>Location</small><strong>College Main Campus</strong></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">◎</div>
+            <div><small>Participants</small><strong>Open to all students</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="events" id="about">
+      <div class="container">
+        <div class="events-header">
+          <div class="section-heading">
+            <span class="eyebrow">What’s happening</span>
+            <h2>Find your next challenge</h2>
+            <p>Technical contests, hands-on workshops, creative competitions, and team challenges — there is something for every innovator.</p>
+          </div>
+        </div>
+
+        <div class="filter-row" id="events" aria-label="Filter events">
+          <button class="filter active" type="button" data-filter="all">All events</button>
+          <button class="filter" type="button" data-filter="technical">Technical</button>
+          <button class="filter" type="button" data-filter="creative">Creative</button>
+          <button class="filter" type="button" data-filter="workshop">Workshops</button>
+        </div>
+
+        <div class="event-grid">
+          <article class="event-card" data-category="technical">
+            <div class="event-cover"><span class="event-tag">Technical</span><div class="event-glyph">&lt;/&gt;</div></div>
+            <div class="event-body"><h3>Code Sprint</h3><p>Race the clock in a team-based coding challenge.</p><div class="event-meta"><span>Team · 2–4</span><a href="#contact">Details →</a></div></div>
+          </article>
+          <article class="event-card" data-category="technical">
+            <div class="event-cover"><span class="event-tag">Technical</span><div class="event-glyph">⌁</div></div>
+            <div class="event-body"><h3>Hackathon</h3><p>Turn a bold idea into a working solution overnight.</p><div class="event-meta"><span>Team · 2–5</span><a href="#contact">Details →</a></div></div>
+          </article>
+          <article class="event-card" data-category="workshop">
+            <div class="event-cover"><span class="event-tag">Workshop</span><div class="event-glyph">AI</div></div>
+            <div class="event-body"><h3>AI Lab</h3><p>Explore practical machine learning through guided projects.</p><div class="event-meta"><span>Individual</span><a href="#contact">Details →</a></div></div>
+          </article>
+          <article class="event-card" data-category="technical">
+            <div class="event-cover"><span class="event-tag">Technical</span><div class="event-glyph">⚙</div></div>
+            <div class="event-body"><h3>Robot Rally</h3><p>Design, build, and test a robot across the obstacle course.</p><div class="event-meta"><span>Team · 3–5</span><a href="#contact">Details →</a></div></div>
+          </article>
+          <article class="event-card" data-category="creative">
+            <div class="event-cover"><span class="event-tag">Creative</span><div class="event-glyph">✦</div></div>
+            <div class="event-body"><h3>Design Jam</h3><p>Shape a user-focused experience for a real-world problem.</p><div class="event-meta"><span>Team · 2–4</span><a href="#contact">Details →</a></div></div>
+          </article>
+          <article class="event-card" data-category="creative">
+            <div class="event-cover"><span class="event-tag">Creative</span><div class="event-glyph">#</div></div>
+            <div class="event-body"><h3>Quiz Arena</h3><p>Test your knowledge across technology and pop culture.</p><div class="event-meta"><span>Team · 2–3</span><a href="#contact">Details →</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule">
+      <div class="container schedule-layout">
+        <aside class="schedule-aside">
+          <span class="eyebrow">Festival flow</span>
+          <h2>Three days.<br>One big moment.</h2>
+          <p>Explore the planned timetable. Final timings and speakers will be announced here as the fest schedule is confirmed.</p>
+          <div class="day-tabs" aria-label="Select schedule day">
+            <button class="day-tab active" type="button" data-day="day1">Day 01</button>
+            <button class="day-tab" type="button" data-day="day2">Day 02</button>
+            <button class="day-tab" type="button" data-day="day3">Day 03</button>
+          </div>
+        </aside>
+        <div class="timeline" id="timeline">
+          <div class="timeline-row"><span class="timeline-time">09:00 AM</span><div class="timeline-card"><div><strong>Opening ceremony</strong><small>Main auditorium</small></div><span class="timeline-dot"></span></div></div>
+          <div class="timeline-row"><span class="timeline-time">10:30 AM</span><div class="timeline-card"><div><strong>Keynote and team briefing</strong><small>Conference hall</small></div><span class="timeline-dot"></span></div></div>
+          <div class="timeline-row"><span class="timeline-time">11:30 AM</span><div class="timeline-card"><div><strong>Competitions begin</strong><small>Event venues</small></div><span class="timeline-dot"></span></div></div>
+          <div class="timeline-row"><span class="timeline-time">02:00 PM</span><div class="timeline-card"><div><strong>Workshops and project arena</strong><small>Innovation labs</small></div><span class="timeline-dot"></span></div></div>
+          <div class="timeline-row"><span class="timeline-time">04:30 PM</span><div class="timeline-card"><div><strong>Results and networking</strong><small>Main auditorium</small></div><span class="timeline-dot"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Ready to make an impact?</h2>
+            <p>Registrations, event rules, and announcements will be published soon.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:techfest@college.edu">Contact organizers <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span><span>TECHFEST</span></a>
+      <div class="footer-links"><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#contact">Contact</a></div>
+      <small>© 2026 College TechFest</small>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      document.body.classList.toggle('menu-open', open);
+      menuButton.textContent = open ? '×' : '☰';
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuButton.textContent = '☰';
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.event-card');
+    filters.forEach(filter => filter.addEventListener('click', () => {
+      filters.forEach(item => item.classList.remove('active'));
+      filter.classList.add('active');
+      const category = filter.dataset.filter;
+      cards.forEach(card => card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category));
+    }));
+
+    const dayNames = {
+      day1: ['Opening ceremony', 'Keynote and team briefing', 'Competitions begin', 'Workshops and project arena', 'Results and networking'],
+      day2: ['Hackathon registration', 'Hackathon build sprint', 'Midday mentor sessions', 'Prototype showcase', 'Day-two awards'],
+      day3: ['Final rounds', 'Innovation showcase', 'Guest session', 'Closing presentations', 'Awards and closing ceremony']
+    };
+    const times = ['09:00 AM', '10:30 AM', '11:30 AM', '02:00 PM', '04:30 PM'];
+    const places = ['Main auditorium', 'Conference hall', 'Event venues', 'Innovation labs', 'Main auditorium'];
+    document.querySelectorAll('.day-tab').forEach(tab => tab.addEventListener('click', () => {
+      document.querySelectorAll('.day-tab').forEach(item => item.classList.remove('active'));
+      tab.classList.add('active');
+      const names = dayNames[tab.dataset.day];
+      document.querySelectorAll('.timeline-row').forEach((row, index) => {
+        row.querySelector('.timeline-time').textContent = times[index];
+        row.querySelector('.timeline-card strong').textContent = names[index];
+        row.querySelector('.timeline-card small').textContent = places[index];
+      });
+    }));
+  </script>
+</body>
+</html>
